@@ -34,6 +34,7 @@ Os membros do tráfego respondem ao `trafego-lider`; o `trafego-lider` e os dema
 
 - `trafego-manual` é o manual comum do tráfego; `trafego-metodo-<papel>` é o passo a passo de cada papel.
 - Vídeo começa por `direcao-de-video` (roteamento para a receita certa, regras de ouro); design por `direcao-de-arte`.
+- Computador novo ou falta programa, modelo ou MCP: `configurar-time` (diagnóstico, instalação por nível, conexões).
 
 ## Como rodar
 
