@@ -1,0 +1,15 @@
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+const pw = process.env.PLAYWRIGHT_MODULE;
+const { chromium } = await import(pw ? (/^[A-Za-z]:[\\/]/.test(pw) ? pathToFileURL(pw).href : pw) : "playwright");
+const [entrada, saida, largura = "1600", fundo = "#ffffff"] = process.argv.slice(2);
+const svg = readFileSync(entrada, "utf8");
+const ANGLE = { win32: ["--use-angle=d3d11"], darwin: ["--use-angle=metal"] }[process.platform] ?? [];
+const b = await chromium.launch({ args: [...ANGLE, "--enable-gpu", "--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--enable-zero-copy", "--disable-software-rasterizer"] });
+const p = await b.newPage({ viewport: { width: +largura, height: +largura }, deviceScaleFactor: 1 });
+await p.setContent(`<!doctype html><style>html,body{margin:0;background:${fundo}}svg{display:block;width:${largura}px;height:auto}</style>${svg}`);
+const h = await p.evaluate(() => document.querySelector("svg").getBoundingClientRect().height);
+await p.setViewportSize({ width: +largura, height: Math.ceil(h) });
+await p.screenshot({ path: saida, omitBackground: fundo === "transparent" });
+await b.close();
+console.log("ok", largura, Math.ceil(h));

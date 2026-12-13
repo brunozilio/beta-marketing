@@ -1,0 +1,22 @@
+# Repositório público: entra só a configuração do time (agentes, skills, CLAUDE.md).
+/*
+!/.gitignore
+!/CLAUDE.md
+!/README.md
+!/.claude/
+/.claude/*
+!/.claude/agents/
+!/.claude/skills/
+
+# Segredos e coisas locais
+.env
+.env.*
+settings.local.json
+__pycache__/
+*.pyc
+.DS_Store
+
+# Fonte Satoshi (Fontshare): a licença não permite redistribuir os arquivos
+Satoshi*.otf
+Satoshi*.ttf
+Satoshi*.woff*
